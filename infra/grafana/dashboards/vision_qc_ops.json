@@ -1,0 +1,64 @@
+{
+  "title": "Visual QC SaaS — Operations & Latency",
+  "uid": "visual-qc-ops",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Stage 0 / 1 / 2 p95 Latency (ms)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(stage_latency_ms_bucket[5m])) by (le, stage))",
+          "legendFormat": "{{stage}} p95"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Verdict Cache Hit Rate",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(rate(verdict_cache_hits_total[5m])) / clamp_min(sum(rate(verdict_cache_requests_total[5m])), 1)",
+          "legendFormat": "Cache Hit Rate"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Remediation Revert (Do-No-Harm) Rate",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(rate(remediation_reverted_total[15m])) / clamp_min(sum(rate(remediation_attempted_total[15m])), 1)",
+          "legendFormat": "Harm / Revert Rate"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Worker Queue Depth",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum(redis_stream_length{stream=~\"stream:jobs:.*\"}) by (stream)",
+          "legendFormat": "{{stream}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Triton GPU VRAM Utilization (Bytes)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "nv_gpu_memory_used_bytes",
+          "legendFormat": "GPU {{gpu_uuid}}"
+        }
+      ]
+    }
+  ]
+}

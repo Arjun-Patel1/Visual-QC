@@ -1,0 +1,6 @@
+name: "swinir_upscale"
+platform: "tensorrt_plan"
+max_batch_size: 2
+input [ { name: "input" data_type: TYPE_FP32 dims: [ 3, -1, -1 ] } ]
+output [ { name: "output" data_type: TYPE_FP32 dims: [ 3, -1, -1 ] } ]
+instance_group [ { count: 1 kind: KIND_GPU gpus: [ 0 ] } ]

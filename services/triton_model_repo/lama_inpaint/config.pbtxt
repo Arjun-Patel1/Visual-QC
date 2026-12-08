@@ -1,0 +1,9 @@
+name: "lama_inpaint"
+platform: "tensorrt_plan"
+max_batch_size: 4
+input [
+  { name: "image" data_type: TYPE_FP32 dims: [ 3, 512, 512 ] },
+  { name: "mask" data_type: TYPE_FP32 dims: [ 1, 512, 512 ] }
+]
+output [ { name: "inpainted" data_type: TYPE_FP32 dims: [ 3, 512, 512 ] } ]
+instance_group [ { count: 1 kind: KIND_GPU gpus: [ 0 ] } ]

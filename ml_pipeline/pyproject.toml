@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-pipeline"
+version = "0.1.0"
+description = "Visual QC SaaS ML Training, Calibration, Export & Evaluation Pipeline"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "pillow>=10.0.0",
+    "scipy>=1.10.0",
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+]

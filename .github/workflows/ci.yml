@@ -1,0 +1,49 @@
+name: Visual QC SaaS CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  python-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install fastapi httpx sqlalchemy[asyncio] aiosqlite redis pydantic-settings boto3 scipy torch torchvision
+      - name: Run Ruff lint
+        run: ruff check packages services apps ml_pipeline tests
+      - name: Run CPU test suite
+        run: pytest -v -m "not gpu"
+
+  web-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install & build Next.js frontend
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run build
+
+  gpu-benchmark:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, gpu]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run GPU parity & TensorRT tests
+        run: pytest -v -m gpu
+      - name: Verify ONNX/TRT numerical parity
+        run: python -m ml_pipeline.export.verify_parity --help

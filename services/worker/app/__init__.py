@@ -1,0 +1,1 @@
+"""Visual QC worker service."""

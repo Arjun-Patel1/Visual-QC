@@ -1,0 +1,20 @@
+{
+  "profile_key": "amazon_in_main",
+  "version": "1.0.0",
+  "min_short_side_px": 450,
+  "upscale_min_px": 450,
+  "upscale_target_min_px": 1000,
+  "min_aspect_ratio": 0.85,
+  "max_aspect_ratio": 1.15,
+  "min_border_white_ratio": 0.88,
+  "max_blur_prob": 0.45,
+  "min_aesthetic_score": 0.35,
+  "min_title_similarity": 0.25,
+  "max_inpaint_area_ratio": 0.10,
+  "require_white_background": true,
+  "class_thresholds": {
+    "background_clutter": 0.50,
+    "overlay_watermark": 0.50,
+    "promo_badge": 0.50
+  }
+}
